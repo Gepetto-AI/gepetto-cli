@@ -16,6 +16,7 @@ npx @gepetto/cli run camera-move --image ./room.jpg --camera zoom_in   # video, 
 npx @gepetto/cli run transition --jobId <id> --transition <id>      # video from a finished render
 npx @gepetto/cli list rooms     # valid ids (also: styles, furnitures, skies, surfaces, transitions)
 npx @gepetto/cli job <id>       # one job; jobs --failed lists the latest failures with their reason
+npx @gepetto/cli delete <id>    # deletes the images of a finished job and what was sent with it
 npx @gepetto/cli usage          # renders and consumption of the period
 npx @gepetto/cli webhook test http://localhost:3000/api/gepetto   # sends a signed success and failure to your endpoint
 npx @gepetto/cli secret         # your webhook signing secret

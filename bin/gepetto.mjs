@@ -277,6 +277,13 @@ const commands = {
     out(`${job.id} ${job.tool} ${job.status}${job.output ? ' ' + job.output : ''}${job.error ? ` (${job.error.code}: ${job.error.message})` : ''}`, job);
   },
 
+  async delete() {
+    const id = positional[1];
+    if (!id) fail('missing_parameter', 'Usage: npx @gepetto/cli delete <id>');
+    const job = await api('DELETE', `/job/${encodeURIComponent(id)}`, { token: await apiKey() });
+    out(`${job.id} deleted: its images and what was sent with it are gone (the job stays, for billing).`, job);
+  },
+
   async jobs() {
     const list = await api('GET', '/jobs', { token: await apiKey(), query: { status: flags.failed ? 'error' : undefined, limit: flags.limit } });
     if (JSON_OUT) return console.log(JSON.stringify(list));
@@ -346,6 +353,7 @@ const commands = {
                                  (or --jobId <id of a finished render>, or --prompt "...")
   list <${LISTS.join('|')}>  Valid ids for the parameters
   job <id> | jobs [--failed]     A job, or the latest ones (with the reason of a failure)
+  delete <id>                    Delete the images of a finished job and what was sent with it
   usage                          Renders and consumption of the period
   webhook test <url>             Send a signed success and failure to your webhook endpoint
   secret                         Your webhook signing secret
